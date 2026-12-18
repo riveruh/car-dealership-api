@@ -15,7 +15,11 @@ public class VehicleService {
         this.vehicleRepository = vehicleRepository;
     }
 
-    public List<Vehicle> getAllVehicles() {
-        return vehicleRepository.findAll();
+    public List<Vehicle> getAllVehicles(String make) {
+        if (make == null || make.isBlank()) {
+            return vehicleRepository.findAll();
+        }
+
+        return vehicleRepository.findByMakeIgnoreCase(make.trim());
     }
 }
