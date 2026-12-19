@@ -1,5 +1,6 @@
 package com.pluralsight.dealership.services;
 
+import com.pluralsight.dealership.dto.VehicleSearchParams;
 import com.pluralsight.dealership.models.Vehicle;
 import com.pluralsight.dealership.repositories.VehicleRepository;
 import org.springframework.stereotype.Service;
@@ -15,11 +16,17 @@ public class VehicleService {
         this.vehicleRepository = vehicleRepository;
     }
 
-    public List<Vehicle> getAllVehicles(String make) {
-        if (make == null || make.isBlank()) {
-            return vehicleRepository.findAll();
-        }
+    public List<Vehicle> search(VehicleSearchParams params) {
+        return vehicleRepository.search(
+                cleanFilter(params.make()),
+                cleanFilter(params.model())
+        );
+    }
 
-        return vehicleRepository.findByMakeIgnoreCase(make.trim());
+    private String cleanFilter(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        return value.trim();
     }
 }
