@@ -2,58 +2,60 @@ package com.pluralsight.dealership.models;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "vehicles")
+@Table(name = "vehicle")
 public class Vehicle {
 
     @Id
-    @Column(name = "VIN", nullable = false)
-    private Integer vin;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    @Column(name = "year")
-    private Integer year;
+    @Column(length = 17, nullable = false)
+    private String vin;
 
-    @Column(length = 50)
+    private int year;
     private String make;
-
-    @Column(length = 50)
     private String model;
-
-    @Column(length = 30)
     private String color;
 
-    @Column(name = "vehicle_type", length = 30)
-    private String vehicleType;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "vehicle_type")
+    private VehicleType vehicleType;
 
-    private Integer odometer;
+    private int odometer;
 
     @Column(precision = 10, scale = 2)
     private BigDecimal price;
 
-    @Column(name = "SOLD", columnDefinition = "TINYINT(1)")
-    private Boolean sold = false;
-
     public Vehicle() {
     }
 
-    public Integer getVin() {
+    public Long getId() {
+        return id;
+    }
+
+    public String getVin() {
         return vin;
     }
 
-    public void setVin(Integer vin) {
+    public void setVin(String vin) {
         this.vin = vin;
     }
 
-    public Integer getYear() {
+    public int getYear() {
         return year;
     }
 
-    public void setYear(Integer year) {
+    public void setYear(int year) {
         this.year = year;
     }
 
@@ -81,19 +83,19 @@ public class Vehicle {
         this.color = color;
     }
 
-    public String getVehicleType() {
+    public VehicleType getVehicleType() {
         return vehicleType;
     }
 
-    public void setVehicleType(String vehicleType) {
+    public void setVehicleType(VehicleType vehicleType) {
         this.vehicleType = vehicleType;
     }
 
-    public Integer getOdometer() {
+    public int getOdometer() {
         return odometer;
     }
 
-    public void setOdometer(Integer odometer) {
+    public void setOdometer(int odometer) {
         this.odometer = odometer;
     }
 
@@ -103,13 +105,5 @@ public class Vehicle {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
-    }
-
-    public Boolean getSold() {
-        return sold;
-    }
-
-    public void setSold(Boolean sold) {
-        this.sold = sold;
     }
 }

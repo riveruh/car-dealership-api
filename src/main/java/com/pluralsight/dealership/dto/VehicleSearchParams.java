@@ -1,4 +1,11 @@
 package com.pluralsight.dealership.dto;
 
-public record VehicleSearchParams(String make, String model) {
+import java.math.BigDecimal;
+
+public record VehicleSearchParams(
+        String make,
+        String model,
+        BigDecimal minPrice,
+        BigDecimal maxPrice
+) {
 }
