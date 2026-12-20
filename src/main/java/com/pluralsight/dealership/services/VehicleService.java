@@ -22,13 +22,15 @@ public class VehicleService {
     }
 
     public List<VehicleResponse> search(VehicleSearchParams params) {
-        return vehicleRepository.search(
-                        cleanFilter(params.make()),
-                        cleanFilter(params.model()),
-                        params.minPrice(),
-                        params.maxPrice()
-                )
-                .stream()
+        List<Vehicle> vehicles = vehicleRepository.search(
+                cleanFilter(params.make()),
+                cleanFilter(params.model()),
+                params.minPrice(),
+                params.maxPrice(),
+                params.vehicleType()
+        );
+
+        return vehicles.stream()
                 .map(VehicleMapper::toResponse)
                 .toList();
     }

@@ -1,6 +1,7 @@
 package com.pluralsight.dealership.repositories;
 
 import com.pluralsight.dealership.models.Vehicle;
+import com.pluralsight.dealership.models.VehicleType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -16,9 +17,11 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Long> {
               and (:model is null or lower(v.model) = lower(:model))
               and (:minPrice is null or v.price >= :minPrice)
               and (:maxPrice is null or v.price <= :maxPrice)
+              and (:vehicleType is null or v.vehicleType = :vehicleType)
             """)
     List<Vehicle> search(@Param("make") String make,
                          @Param("model") String model,
                          @Param("minPrice") BigDecimal minPrice,
-                         @Param("maxPrice") BigDecimal maxPrice);
+                         @Param("maxPrice") BigDecimal maxPrice,
+                         @Param("vehicleType") VehicleType vehicleType);
 }
