@@ -9,6 +9,12 @@ public record VehicleSearchParams(
         String model,
         BigDecimal minPrice,
         BigDecimal maxPrice,
-        VehicleType vehicleType
+        VehicleType vehicleType,
+        VehicleType type,
+        Integer minYear,
+        Integer maxYear,
+        String color,
+        Integer minMiles,
+        Integer maxMiles
 ) {
 }

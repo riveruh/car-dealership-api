@@ -6,6 +6,7 @@ import com.pluralsight.dealership.dto.VehicleRequest;
 import com.pluralsight.dealership.dto.VehicleResponse;
 import com.pluralsight.dealership.dto.VehicleSearchParams;
 import com.pluralsight.dealership.models.Vehicle;
+import com.pluralsight.dealership.models.VehicleType;
 import com.pluralsight.dealership.repositories.VehicleRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,12 +24,22 @@ public class VehicleService {
     }
 
     public List<VehicleResponse> search(VehicleSearchParams params) {
+        VehicleType vehicleType = params.vehicleType();
+        if (vehicleType == null) {
+            vehicleType = params.type();
+        }
+
         List<Vehicle> vehicles = vehicleRepository.search(
                 cleanFilter(params.make()),
                 cleanFilter(params.model()),
                 params.minPrice(),
                 params.maxPrice(),
-                params.vehicleType()
+                vehicleType,
+                params.minYear(),
+                params.maxYear(),
+                cleanFilter(params.color()),
+                params.minMiles(),
+                params.maxMiles()
         );
 
         return vehicles.stream()
