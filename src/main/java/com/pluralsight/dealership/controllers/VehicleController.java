@@ -1,5 +1,6 @@
 package com.pluralsight.dealership.controllers;
 
+import com.pluralsight.dealership.dto.VehiclePatchRequest;
 import com.pluralsight.dealership.dto.VehicleRequest;
 import com.pluralsight.dealership.dto.VehicleResponse;
 import com.pluralsight.dealership.dto.VehicleSearchParams;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -54,6 +56,13 @@ public class VehicleController {
             @PathVariable("id") Long id,
             @RequestBody VehicleRequest request) {
         return ResponseEntity.of(vehicleService.update(id, request));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<VehicleResponse> patchVehicle(
+            @PathVariable("id") Long id,
+            @RequestBody VehiclePatchRequest request) {
+        return ResponseEntity.of(vehicleService.patch(id, request));
     }
 
     @DeleteMapping("/{id}")

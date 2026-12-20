@@ -1,6 +1,7 @@
 package com.pluralsight.dealership.dto;
 
 import com.pluralsight.dealership.models.VehicleType;
+
 import java.math.BigDecimal;
 
 public record VehicleResponse(

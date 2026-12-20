@@ -1,6 +1,7 @@
 package com.pluralsight.dealership.services;
 
 import com.pluralsight.dealership.dto.VehicleMapper;
+import com.pluralsight.dealership.dto.VehiclePatchRequest;
 import com.pluralsight.dealership.dto.VehicleRequest;
 import com.pluralsight.dealership.dto.VehicleResponse;
 import com.pluralsight.dealership.dto.VehicleSearchParams;
@@ -50,6 +51,14 @@ public class VehicleService {
     public Optional<VehicleResponse> update(Long id, VehicleRequest request) {
         return vehicleRepository.findById(id).map(vehicle -> {
             VehicleMapper.applyUpdate(vehicle, request);
+            return VehicleMapper.toResponse(vehicle);
+        });
+    }
+
+    @Transactional
+    public Optional<VehicleResponse> patch(Long id, VehiclePatchRequest request) {
+        return vehicleRepository.findById(id).map(vehicle -> {
+            VehicleMapper.applyPatch(vehicle, request);
             return VehicleMapper.toResponse(vehicle);
         });
     }
